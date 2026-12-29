@@ -1,0 +1,6 @@
+node_modules/
+*.log
+# local installs made while trying a skill
+.agents/
+.claude/skills/
+skills-lock.json
