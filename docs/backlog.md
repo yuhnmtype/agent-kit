@@ -1,7 +1,7 @@
 # Backlog
 
 ## `handoff` v5
-From the first round trip ([slice2-round-trip.md](slice2-round-trip.md)). v5 is tested on a new task.
+Items 1-9 are from the first round trip ([slice2-round-trip.md](slice2-round-trip.md)). v5 is tested on a new task.
 
 1. File mode has one name, `next.md`, so handing part of a task on overwrites the sender's own task. Evidence: this handoff had to be named `to-second-agent.md`.
 2. Say whether "shares a project" covers a different agent in the same repo, and a section that only partly repeats `AGENTS.md`. Evidence: unclear while writing sections 2, 7 and 10.
@@ -12,6 +12,7 @@ From the first round trip ([slice2-round-trip.md](slice2-round-trip.md)). v5 is 
 7. Say where the paste-ready prompt goes in file mode and what the `LOG.md` line holds. Evidence: neither is stated.
 8. When a handoff limits which files may change, say which `AGENTS.md` rule it overrides. Evidence: the receiver had to ask about `report.md` and `LOG.md`.
 9. Name tests that may fail inside a sandbox. Evidence: the junction test hit EPERM in the Antigravity sandbox.
+10. Check that the rules file the receiver reads exists in the target repo. Evidence: v4 says Codex and Antigravity read `AGENTS.md`; `plant-monitoring-platform` has only `CLAUDE.md` (`git ls-files` at `e3d82ab`, run by the chat on 31 Dec 2026).
 
 ## `check.mjs`
 - Reference-style links (`[a]: file:///...`) and autolinks (`<file:///...>`) are not checked, for any kind of target. Evidence: a probe skill with both passed with 0 errors on 31 Dec 2026.
