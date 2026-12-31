@@ -45,7 +45,8 @@ function references(text) {
   return new Set(
     [...links, ...paths]
       // Two or more letters before the colon, so a drive letter is not read as a URL scheme.
-      .filter((t) => !/^([a-z][a-z0-9+.-]+:|#)/i.test(t))
+      // Keep file: links so checkSkill reports them as errors.
+      .filter((t) => !/^(?:(?!file:)[a-z][a-z0-9+.-]+:|#)/i.test(t))
       .map((t) => t.split('#')[0]),
   );
 }
@@ -75,7 +76,8 @@ export function checkSkill(dir, folder) {
   if (lines > 150) fail(`SKILL.md has ${lines} lines (max 150)`);
 
   for (const target of references(text)) {
-    if (/^[a-z]:/i.test(target) || isAbsolute(target)) fail(`absolute path: ${target}`);
+    if (/^file:/i.test(target)) fail(`file: link: ${target}`);
+    else if (/^[a-z]:/i.test(target) || isAbsolute(target)) fail(`absolute path: ${target}`);
     else if (!existsSync(resolve(dir, target))) fail(`missing file: ${target}`);
   }
 
