@@ -1,0 +1,17 @@
+# Backlog
+
+## `handoff` v5
+From the first round trip ([slice2-round-trip.md](slice2-round-trip.md)). v5 is tested on a new task.
+
+1. File mode has one name, `next.md`, so handing part of a task on overwrites the sender's own task. Evidence: this handoff had to be named `to-second-agent.md`.
+2. Say whether "shares a project" covers a different agent in the same repo, and a section that only partly repeats `AGENTS.md`. Evidence: unclear while writing sections 2, 7 and 10.
+3. Give "what your first reply must contain" a place. Evidence: it went into Tasks, where status and "Done when" fit badly.
+4. Cut forced lines with no effect. Evidence: "Time-sensitive: None", "Open questions: None", a pointer-only "Verify", a "Done" that only says code exists.
+5. Give an unconfirmed choice by the sender a section. Evidence: Decisions takes only user-confirmed choices.
+6. Say who the language rule is aimed at. Evidence: "explain to the user in Vietnamese" repeats `AGENTS.md` and fits sender or receiver.
+7. Say where the paste-ready prompt goes in file mode and what the `LOG.md` line holds. Evidence: neither is stated.
+8. When a handoff limits which files may change, say which `AGENTS.md` rule it overrides. Evidence: the receiver had to ask about `report.md` and `LOG.md`.
+9. Name tests that may fail inside a sandbox. Evidence: the junction test hit EPERM in the Antigravity sandbox.
+
+## `check.mjs`
+- Reference-style links (`[a]: file:///...`) and autolinks (`<file:///...>`) are not checked, for any kind of target. Evidence: a probe skill with both passed with 0 errors on 31 Dec 2026.

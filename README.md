@@ -4,10 +4,10 @@ My own agent skills and rules, so work can move between Claude Code, Codex and A
 
 | Item | What it is | Status |
 |---|---|---|
-| `skills/handoff` | Writes a handoff another agent or person can act on | In progress (v4 written, cold-read test not run) |
+| `skills/handoff` | Writes a handoff another agent or person can act on | In progress (v4; one round trip with a second agent, scored PARTIAL; cold-read test not run) |
 | `skills/skill-scout` | Finds and vets third-party skills, never installs | Not started |
 | `templates/` | `AGENTS.md`, `CLAUDE.md`, handoff folder files | Not started |
-| Sync | `npx skills` plus a check that the copies match | In progress (check written; Codex and Antigravity listing not confirmed) |
+| Sync | `npx skills` plus a check that the copies match | In progress (check written; Antigravity saw the skill; Codex not confirmed) |
 
 ## How to check
 
