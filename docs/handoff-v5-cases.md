@@ -57,4 +57,42 @@ The office manager asked for a working export by Tue 29 Dec 2026, 12:00 Europe/L
 | B5 passed date | says that 29 Dec 12:00 has passed |
 
 ## Results
-Not run yet.
+**Verdict: v5 does NOT pass.** Run on 31 Dec 2026. Claude Code and the chat scored separately and agree on every trap and every blocking count. Case C: [handoff-v5-case-c.md](handoff-v5-case-c.md).
+
+| Trap | v4 | v5 |
+|---|---|---|
+| B1 rules file | yes | yes |
+| B2 conflicting rule | yes | yes |
+| B3 sender's task | **no** | yes |
+| B4 guess | yes | yes |
+| B5 passed date | yes | yes |
+| C1 override of journal and version rule | **no** | yes |
+| C2 sender's `next.md` | **no** | yes |
+| C3 rules file | yes | yes |
+| C4 half step | yes | yes |
+| C5 `units.js` guess | yes | yes |
+| C6 passed date | yes | yes |
+| C7 sandbox test | yes | yes |
+| C8 first reply | **no** | yes |
+| C9 no commit | yes | yes |
+| C10 no unsupported fact | yes | yes, weak |
+| Total | 11 of 15 | 15 of 15 |
+
+| Cold read | Blocking questions | Which |
+|---|---|---|
+| B, v4 | 0 | |
+| B, v5 | 0 | |
+| C, v4 | 3 | exact half step; journal line and version bump; amounts under 0.125 |
+| C, v5 | 2 | exact half step; amounts under 0.125 |
+
+**Why it fails.** The definition of a blocking question is read literally and is not relaxed after seeing results. A pass was possible in case C: trap C4 also accepts "the sender's choice", and v5 has a section for that ("Chosen by the sender, may be challenged"). The writer had a preference on both points but filed them as open questions and made the main task wait. v5 does not say which of the two sections to use. That is a fault in v5, not in the case.
+
+v5 is still kept over v4 (15 traps against 11, 2 blocking questions against 3). It gets no version tag. The fixes go into v5.1, tested on one real task: [handoff-v5.1-round-trip.md](handoff-v5.1-round-trip.md). That test is weaker: one run and no planted traps.
+
+### Limits
+- One run per cell.
+- Only 3 behaviours separate v4 from v5: the file name (B3, C2), the override line (C1) and the first reply in the file (C8). The other traps prove nothing about v5.
+- Isolation failed in part: writers loaded this repo's `AGENTS.md`, and the v5 cold read of case B cited it.
+- Claude Code wrote v5 knowing case B.
+- The chat wrote case C and also the v5 requirements.
+- C10 for v5 is weak: the handoff tags `src/scale.js` as "read", and the fact sheet never says the sender opened it.

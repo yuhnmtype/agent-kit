@@ -9,3 +9,4 @@ Versions: patch = wording, minor = new behaviour, major = the output format chan
 - `handoff` v4: Known pitfalls section, Codex and Antigravity as receivers, one-word empty sections, optional file mode, Verify may point to "Done when", suggest a handoff before compaction.
 - Sync check (`scripts/sync-check.mjs`) and change process.
 - Structure check (`scripts/check.mjs`) now rejects `file:` links in `SKILL.md` (case-insensitive).
+- `handoff` v5: checks the rules file the receiver reads and states overrides, writes `to-<receiver>.md` while the sender's `next.md` is in use, nine sections with a Replies section. Did not pass its test ([results](docs/handoff-v5-cases.md#results)), not tagged.

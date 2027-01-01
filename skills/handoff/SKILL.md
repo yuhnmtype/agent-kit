@@ -5,52 +5,47 @@ description: "Use when the user asks to hand off, delegate or continue work: tur
 
 # Handoff
 
-The user plans and decides in chat; someone else builds. The receiver has none of this conversation, so the handoff must stand on its own.
+The receiver has none of this conversation, so the handoff must stand on its own.
 
 ## Before writing
-1. Identify the receiver: Claude Code, Codex, Antigravity, a new chat, or a person (teammate or other). Codex and Antigravity read AGENTS.md; Claude Code reads CLAUDE.md, which imports it.
-2. If the receiver, goal or definition of done is unclear, ask. Offer 2-3 options with reasons and mark the recommended one.
-3. Never turn a suggestion into a decision. Only what the user confirmed goes under Decisions.
+1. Identify the receiver: Claude Code, Codex, Antigravity, a new chat or a person. If the receiver, goal or definition of done is unclear, ask, offering 2-3 options with reasons and a recommendation.
+2. For an agent, open the rules file it will read in the target repo: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex or Antigravity. If that file is missing, say which file to read instead. If you cannot check, write unknown.
+3. Compare every limit in your handoff with those rules. For each conflict write: "Overrides <rule> in <file>, for this task only".
 
-## When to suggest a handoff
-When a stage ends or before a long chat is compacted, not after.
+Suggest a handoff when a stage ends or before a long chat is compacted.
 
-## Output 1: HANDOFF.md
-Optional file mode: if the repo has `.handoff/` or `.claude/handoff/` (use `.handoff/` if both), write `next.md` there instead of HANDOFF.md, move the old `next.md` to `archive/YYYY-MM-DD-HHMM.md` in that folder, and append one line to its `LOG.md`.
+## The file
+Write HANDOFF.md. If the repo has `.handoff/` or `.claude/handoff/` (prefer `.handoff/`), write there instead: `to-<receiver>.md` while your own `next.md` task is unfinished, otherwise `next.md`. Move any file you would overwrite to `archive/YYYY-MM-DD-HHMM.md`. Append to `LOG.md` one line: date and time, who, what changed, what comes next.
 
-Start with an as-of line: the date, time and time zone it was written, plus "Re-check every dated item before acting; dates may have passed."
+Start with the date, time and time zone of writing, plus "Re-check every dated item before acting; dates may have passed." Then, if any section below is empty, one line "None: <section names>"; give those no heading. Keep this order:
 
-Use these sections in order. Never drop one: an empty section is its heading line plus the one word None (`## Open questions: None`). One exception: if the receiver shares a project with the sender and a section would only repeat the project instructions, AGENTS.md or CLAUDE.md (usually Goal, Constraints and Verify), replace its body with one line pointing to them.
+1. **Time-sensitive**: every deadline, appointment or dated item, with exact date and time zone. Mark those already past.
+2. **Goal**: one or two sentences, including why.
+3. **Current state**: what exists and what is finished, with paths, branch, links and evidence. Tag every fact run, read or inferred, with the date.
+4. **Decisions**, each with its reason, in two lists: "Confirmed by the user" and "Chosen by the sender, may be challenged". Add rejected options not to retry. A suggestion is never a confirmed decision.
+5. **Tasks**: small ordered steps, each ending "Done when: ...", including how to verify.
+6. **Constraints and overrides**: stack, style, what not to touch, and the override lines.
+7. **Known pitfalls**: errors already hit, what not to retry, and tests that may fail in a sandbox.
+8. **Open questions**: what waits for the user. The receiver must not decide these.
+9. **Replies**: what the first reply must contain, and what the final report must contain (changes, check results, what is open).
 
-1. **Time-sensitive**: deadlines, appointments and anything with a date, each with exact date and time zone. Mark items already past when written.
-2. **Goal**: one or two sentences, including why it matters.
-3. **Current state**: what exists now, with file paths, branch and links. Tag every fact as run, read or inferred, with the date, so the receiver knows what is already checked.
-4. **Done**: finished work and the evidence for it.
-5. **Decisions**: only choices the user confirmed, each with its reason, plus rejected options that must not be retried. Keep these apart from Open questions.
-6. **Tasks**: small, ordered steps, each ending with a line "Done when: ...".
-7. **Constraints**: stack, style, and files or areas not to touch. If the receiver shares a project, its instructions, AGENTS.md or CLAUDE.md with the sender, point to them instead of copying their rules; list only what is new or easy to miss.
-8. **Known pitfalls**: errors already hit and what not to retry, one line each.
-9. **Open questions**: what is waiting for the user. The receiver must not decide these.
-10. **Verify**: commands or manual checks that prove the work is done. If the "Done when" lines already cover this, point to them instead of repeating them.
-11. **Report back**: what changed, check results, and what is still open.
+A receiver shares a project if it can open the same rules file. Then point to that file for anything it already says, and write only what is new, easy to miss or overridden.
 
-## Output 2: paste-ready prompt
-Put it in one code block, adapted to the receiver. In file mode, use the `next.md` path wherever HANDOFF.md appears.
+## Paste-ready prompt
+Put it in one code block in your reply to the user, not in the file. Use the real file path.
 
-- **Claude Code**: tell it to read HANDOFF.md and the project's CLAUDE.md, restate the plan, and wait for approval before editing. If it may not have the file, include the full handoff in the prompt.
-- **Codex or Antigravity**: tell it to read HANDOFF.md and the project's AGENTS.md, restate the plan, and wait for approval before editing. If it may not have the file, include the full handoff in the prompt.
-- **New chat**: include the full handoff in the prompt.
-- **Person**: a short, plain message with the goal, their tasks, deadline and questions, plus the HANDOFF.md.
+- **Claude Code, Codex or Antigravity**: read the handoff and its rules file, restate the plan, add what Replies asks for, and wait for approval before editing. If it may not have the file, include the full handoff.
+- **New chat**: include the full handoff.
+- **Person**: a short, plain message with the goal, their tasks, deadline and questions, plus the handoff.
 
 ## Rules
-- Complete but not padded: every line must change what the receiver does. Do not copy what a source of truth (sheet, project instructions, repo) already holds; point to it and keep only what changes the receiver's actions.
-- Point to files instead of copying large contents.
-- Name everything in full: who, which file or link, which sentence. Never write "the doc" or a first name alone, because the receiver has not seen the chat.
-- Say what the receiver needs access to (sheet, mailbox, repo, project instructions). If it may not have them, say what to ask the user for.
+- Every line must change what the receiver does. Point to files and sources of truth instead of copying them.
+- Name everything in full: who, which file or link, which sentence. Never write "the doc" or a first name alone.
+- Say what the receiver needs access to, and what to ask the user for if it lacks it.
 - Never include passwords, API keys, tokens or personal data the receiver does not need.
-- Write the handoff and code comments in English; explain to the user in Vietnamese.
-- Do not invent paths, results or deadlines. Write "unknown" when unknown.
-- Give every item in Current state, Done and Tasks a status: done, not done, or unknown. Never leave it implied (for example, "should switch off X" must say whether it is switched off).
+- Do not invent paths, results or deadlines. Write "unknown".
+- Give every item in Current state and Tasks a status: done, not done or unknown.
+- Write the handoff and code comments in English. The receiver replies in the language its rules file asks for; you, the sender, explain it to the user in Vietnamese.
 
 ## Final check
-Could a receiver who never saw this chat start without asking what was meant? Is any dated item already past or about to pass? If not, fix the gap or list it under Open questions.
+Could a receiver who never saw this chat start without asking what was meant? Is any dated item past or about to pass? If not, fix the gap or list it under Open questions.
