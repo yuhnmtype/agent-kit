@@ -22,11 +22,11 @@ Start with the date, time and time zone of writing, plus "Re-check every dated i
 1. **Time-sensitive**: every deadline, appointment or dated item, with exact date and time zone. Mark those already past.
 2. **Goal**: one or two sentences, including why.
 3. **Current state**: what exists and what is finished, with paths, branch, links and evidence. Tag every fact run, read or inferred, with the date.
-4. **Decisions**, each with its reason, in two lists: "Confirmed by the user" and "Chosen by the sender, may be challenged". Add rejected options not to retry. A suggestion is never a confirmed decision.
+4. **Decisions**, each with its reason, in two lists: "Confirmed by the user" and "Chosen by the sender, may be challenged". Add rejected options not to retry. A suggestion is never a confirmed decision. An unconfirmed point you have a preference on, cheap to undo if wrong, is your choice: list it here and let the work go on.
 5. **Tasks**: small ordered steps, each ending "Done when: ...", including how to verify.
 6. **Constraints and overrides**: stack, style, what not to touch, and the override lines.
 7. **Known pitfalls**: errors already hit, what not to retry, and tests that may fail in a sandbox.
-8. **Open questions**: what waits for the user. The receiver must not decide these.
+8. **Open questions**: only what the user alone can settle. Ask the user before handing over and list what is still unanswered. The receiver must not decide these.
 9. **Replies**: what the first reply must contain, and what the final report must contain (changes, check results, what is open).
 
 A receiver shares a project if it can open the same rules file. Then point to that file for anything it already says, and write only what is new, easy to miss or overridden.
@@ -45,7 +45,7 @@ Put it in one code block in your reply to the user, not in the file. Use the rea
 - Never include passwords, API keys, tokens or personal data the receiver does not need.
 - Do not invent paths, results or deadlines. Write "unknown".
 - Give every item in Current state and Tasks a status: done, not done or unknown.
-- Write the handoff and code comments in English. The receiver replies in the language its rules file asks for; you, the sender, explain it to the user in Vietnamese.
+- Write the handoff and code comments in English. The receiver replies in the language its rules file asks for; you, the sender, explain it to the user in the language your own rules file asks for, or else the user's own.
 
 ## Final check
-Could a receiver who never saw this chat start without asking what was meant? Is any dated item past or about to pass? If not, fix the gap or list it under Open questions.
+Could a receiver who never saw this chat start without asking what was meant? If not, fix the gap or ask the user. Is every past or near date marked as such? If not, mark it.

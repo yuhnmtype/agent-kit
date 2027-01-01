@@ -4,7 +4,7 @@ My own agent skills and rules, so work can move between Claude Code, Codex and A
 
 | Item | What it is | Status |
 |---|---|---|
-| `skills/handoff` | Writes a handoff another agent or person can act on | In progress (v5, not tagged: did not pass its [test](docs/handoff-v5-cases.md#results); one round trip with a second agent, on v4, scored PARTIAL) |
+| `skills/handoff` | Writes a handoff another agent or person can act on | In progress (v5.1, not tested, not tagged; v5 did not pass its [test](docs/handoff-v5-cases.md#results); one round trip with a second agent, on v4, scored PARTIAL) |
 | `skills/skill-scout` | Finds and vets third-party skills, never installs | Not started |
 | `templates/` | `AGENTS.md`, `CLAUDE.md`, handoff folder files | Not started |
 | Sync | `npx skills` plus a check that the copies match | In progress (check written; Antigravity saw the skill; Codex not confirmed) |
