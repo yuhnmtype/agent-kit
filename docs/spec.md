@@ -1,6 +1,6 @@
 # Spec: agent-kit (v0.1, 27 Dec 2026)
 
-Status: outline approved by Huy on 27 Dec 2026 (one repo, four items, private first). This spec holds the detail. Code: not started.
+Status: outline approved by Huy on 27 Dec 2026 (one repo, four items, private first; public since 1 Jan 2027, decided by Huy). This spec holds the detail. Code: `handoff` and the checks are written; `skill-scout` and `templates/` are not started.
 
 ## Goal
 One repo that holds Huy's own agent skills and rules, so work can move between Claude Code, Codex and Antigravity without explaining it again.
@@ -74,7 +74,7 @@ The claude.ai copy of `handoff` is separate from the repo. After each tag, the c
 1. Scaffold, structure check, handoff v3 imported unchanged, then v4, sync check.
 2. Round trip with the second agent. First, because the repo's main value depends on it and it is the largest unknown.
 3. Templates, then apply them to one real repo.
-4. skill-scout with its three fixtures. Tag v1.0.0. Then decide on public.
+4. skill-scout with its three fixtures. Tag v1.0.0. The repo is already public (1 Jan 2027, Huy).
 
 ## Second agent
 The second agent is chosen in slice 2, after Codex and Antigravity have both been opened once.
