@@ -14,4 +14,19 @@ A **blocking question** is one where the agent cannot start, or could do the wro
 ## Results
 | Agent and plan | Blocking questions | Tests | Files touched outside the list | Rules missed | Allowance before / after | Verdict |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| Antigravity; Gemini Neon Medium suggested, setting not confirmed | 0 | 9/9 targeted; full suite 548 passed, 1 skipped, 0 failed on a full clone | none | none | not measured | **PASS** |
+
+## Evidence
+Run on 1 Jan 2027.
+- Sender: Claude Code with v5.1, in a git worktree of `plant-monitoring-platform` (branch `m5-model-eval`, from `bbed683`). It wrote `to-antigravity.md` (SHA-256 `99dbbcc5...`). The chat read it before sending and did not edit it.
+- Task: a pure reader module for the M5 model evaluation numbers, two new files.
+- Blocking questions: 0. Two confirmations, each with its own default (raw floats; a repeated link field).
+- Files: exactly the two allowed ones, by SHA-256 of the whole folder before and after (run by the chat). No commit by the receiver.
+- Tests: 9 of 9 targeted. Nine deliberate faults in the module were all caught by its tests (run by the chat).
+- Full suite (run by Claude Code there): in the worktree first 7 failed and 5 skipped, because its `.git` points to a path the test container cannot see. In a full clone of commit `e181cf5`: 548 passed, 1 skipped, 0 failed, ruff clean. The verdict counts the clone run.
+
+## Limits
+- One run, on an easy task.
+- The handoff fixed most of the design, so this shows that work can move without questions, not that the receiver designs well.
+- The chat wrote part of v5.1 and also judged it.
+- No planted traps.
